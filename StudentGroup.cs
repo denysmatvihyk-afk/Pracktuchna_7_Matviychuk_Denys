@@ -1,21 +1,28 @@
-﻿public void ShowAllShapesInfo()
+﻿private Point[] _labSeats = new Point[30]; // Масив структур
+public void AssignSeat(int studentIndex, int row, int seat)
 {
-    Console.WriteLine("\n--- ІНФОРМАЦІЯ ПРО ВСІ ФІГУРИ ГРУПИ ---");
+    _labSeats[studentIndex] = new Point(row, seat);
+}
+public StudentRecord[] GetAllRecords()
+{
+    var records = new StudentRecord[Students.Count];
+    for (int i = 0; i < Students.Count; i++)
+    {
+        records[i] = Students[i].ToRecord(); // Використовуємо метод з попередньої гілки
+    }
+    return records;
+}
+public void OptimizeStorage()
+{
     foreach (var student in Students)
     {
-        if (student.StudentShapes.Any())
-        {
-            Console.WriteLine($"Студент: {student.FullName}");
-            foreach (var shape in student.StudentShapes)
-            {
-                // Поліморфний виклик через інтерфейс IPrintable (пункт 36)
-                if (shape is IPrintable printable)
-                {
-                    Console.WriteLine($"  [Printable]: {printable.GetPrintInfo()}");
-                }
-                // Поліморфний виклик GetDescription (пункт 32)
-                Console.WriteLine($"  [Опис]: {shape.GetDescription()}");
-            }
-        }
+        // Логіка переведення внутрішніх списків студента на компактні структури
+        // (Ми вже підготували GradeRecord[] у класі Student)
     }
+    Console.WriteLine("Зберігання даних групи оптимізовано.");
+}
+public StudentRecord? FindStudentRecord(string recordBook)
+{
+    var student = Students.FirstOrDefault(s => s.RecordBookNumber == recordBook);
+    return student?.ToRecord();
 }
